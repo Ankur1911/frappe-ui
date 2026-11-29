@@ -1,5 +1,81 @@
 # frappe-ui
 
+## 1.3.0
+
+### Minor Changes
+
+- Uploads can now send large files in pieces. Set
+  `setConfig('uploadChunkSize', bytes)`, or pass `chunkSize` to one upload, and
+  files larger than that go to the server one piece per request. A proxy's
+  request size limit no longer blocks them. Without the setting, every file is
+  still sent in one request. Chunked uploads need Frappe v17 or later.
+  `FileUploader` and `FileUploadHandler` use the same upload code, so they
+  support it too. [#1369](https://github.com/frappe/frappe-ui/pull/1369)
+- DesktopShell: new `navSide` prop (`'left' | 'right'`, default `'left'`). On
+  `'right'` the shell draws the navigation on the right and `SidebarRailItem`
+  opens its tooltip toward the content and moves its active bar to the outer
+  edge, and a collapsed `SidebarItem` opens its tooltip toward the content.
+  [#1355](https://github.com/frappe/frappe-ui/pull/1355)
+
+### Patch Changes
+
+- Button: an explicit `aria-label` wins over the `label` for the accessible
+  name. [#1372](https://github.com/frappe/frappe-ui/pull/1372)
+- Charts: a tap shows the tapped mark's tooltip until the next touch elsewhere.
+  [#1380](https://github.com/frappe/frappe-ui/pull/1380)
+- DatePicker: forward `aria-label` and `aria-labelledby` to the inner input
+  element [#1347](https://github.com/frappe/frappe-ui/pull/1347)
+- DatePicker: a typed date without a year, such as `15 oct`, now resolves to the
+  current year. It used to resolve to 2001 in Chrome.
+  [#1343](https://github.com/frappe/frappe-ui/pull/1343)
+- Dialog: a dialog without a title gets a hidden one for screen readers, and
+  drops `aria-describedby` when it shows no `message`, so neither points at a
+  missing element. [#1089](https://github.com/frappe/frappe-ui/pull/1089)
+- Editor: a pasted YouTube, Figma, Google Docs or other embeddable URL now stays
+  a link. A small prompt at the link offers to embed it instead. Before, the URL
+  became an embed at once, and a server that strips iframes lost the link.
+  [#1381](https://github.com/frappe/frappe-ui/pull/1381)
+- FileUploader: picking the same file again, such as after a failed upload, now
+  starts a new upload. [#1337](https://github.com/frappe/frappe-ui/pull/1337)
+- Image viewer: the controls bar and the caption stay clear of the phone's
+  status bar and home bar in an installed web app.
+  [#1376](https://github.com/frappe/frappe-ui/pull/1376)
+- Icons: Apps can use new Lucide icons such as `square-dimensions` in Vue
+  templates and Tailwind classes.
+  [#1375](https://github.com/frappe/frappe-ui/pull/1375)
+- MultiSelect: clicking the label of an open MultiSelect closes it instead of
+  opening it again. [#908](https://github.com/frappe/frappe-ui/pull/908)
+- RTL: editor code blocks and link URLs stay left to right; arrow keys and
+  swipes in the image viewer and table cells, "Insert column left/right", the
+  table context menu, editor popups and dialogs, Tabs, the bidirectional Slider
+  fill and the ListView group chevron follow the page direction. The exported
+  editor commands `TableAddColumnBefore` ("Insert column left") and
+  `TableAddColumnAfter` ("Insert column right") now insert by screen side: on an
+  RTL page `TableAddColumnBefore` adds the column after the current one in
+  document order, and `TableAddColumnAfter` adds it before. Apps that use these
+  commands in their own menus will see them switch sides on RTL pages.
+  [#1364](https://github.com/frappe/frappe-ui/pull/1364)
+- RTL: components lay out, point and position correctly on a `dir="rtl"` page.
+  [#1363](https://github.com/frappe/frappe-ui/pull/1363)
+- Combobox: appending server search results preserves the current scroll
+  position and keyboard highlight.
+  [#1341](https://github.com/frappe/frappe-ui/pull/1341)
+- Toast: the action button label is centered in the button.
+  [#1335](https://github.com/frappe/frappe-ui/pull/1335)
+- Toast: a toast fired before the app mounts now shows once the `ToastProvider`
+  mounts. [#1062](https://github.com/frappe/frappe-ui/pull/1062)
+- Tree: a change to `v-model:expanded` or another prop now redraws only the rows
+  it affects, not every row.
+  [#1357](https://github.com/frappe/frappe-ui/pull/1357)
+- Editor: an image or video that is still uploading, or failed to upload, is no
+  longer written to the editor's `v-model` value or `change` event. Saved
+  content used to keep it as an empty `<video>` that loaded back as "This video
+  hasn't yet been uploaded." with nothing to retry. A `<video>` without a `src`
+  in existing content is now ignored when it loads. `upload()`, `useFileUpload`
+  and `FileUploadHandler` now report a 413 from a proxy as a file that is too
+  big, with the file's size, instead of "Upload failed".
+  [#1369](https://github.com/frappe/frappe-ui/pull/1369)
+
 ## 1.2.0
 
 ### Minor Changes
